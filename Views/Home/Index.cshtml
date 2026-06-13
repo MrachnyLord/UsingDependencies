@@ -1,0 +1,24 @@
+﻿@model IEnumerable<string>
+
+@{
+    ViewData["Title"] = "Список";
+}
+
+<div style="margin: 50px; font-family: Arial, sans-serif;">
+
+    <div style="margin-bottom: 30px;">
+        <a href="/Calc" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            Перейти до Калькулятора &rarr;
+        </a>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #ccc; margin-bottom: 20px;" />
+
+    <h2>Дані з DI-сервісу:</h2>
+    <ul style="line-height: 1.8; font-size: 16px;">
+        @foreach (var item in Model)
+        {
+            <li>@item</li>
+        }
+    </ul>
+</div>

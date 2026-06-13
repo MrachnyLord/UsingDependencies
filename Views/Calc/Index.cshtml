@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Калькулятор";
+}
+
+<div style="margin: 50px; max-width: 400px; font-family: Arial, sans-serif;">
+    <h2>Калькулятор (Через DI Сервіс)</h2>
+
+    <form method="post">
+        <div style="margin-bottom: 15px;">
+            <label>Число 1:</label><br />
+            <input type="number" step="any" name="num1" value="@ViewBag.Num1" required style="width: 100%; padding: 6px;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Операція:</label><br />
+            <select name="operation" style="width: 100%; padding: 6px;">
+                <option value="add" selected="@(ViewBag.Operation == "add")">Додавання (+)</option>
+                <option value="sub" selected="@(ViewBag.Operation == "sub")">Віднімання (-)</option>
+                <option value="mul" selected="@(ViewBag.Operation == "mul")">Множення (*)</option>
+                <option value="div" selected="@(ViewBag.Operation == "div")">Ділення (/)</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Число 2:</label><br />
+            <input type="number" step="any" name="num2" value="@ViewBag.Num2" required style="width: 100%; padding: 6px;" />
+        </div>
+
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; cursor: pointer; width: 100%;">Вычислить</button>
+    </form>
+
+    <hr style="margin-top: 20px;" />
+
+    @if (ViewBag.Result != null)
+    {
+        <div style="color: green; font-size: 18px; font-weight: bold; background: #e2f0d9; padding: 10px; border-radius: 4px;">
+            Результат: @ViewBag.Result
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div style="color: red; font-size: 16px; font-weight: bold; background: #fce4d6; padding: 10px; border-radius: 4px;">
+            Помилка: @ViewBag.Error
+        </div>
+    }
+</div>
